@@ -1,0 +1,12 @@
+{
+  "name": "luxury-real-estate-agent-ui-kit",
+  "version": "1.0.0",
+  "description": "Ultra-Luxury Real Estate Agent Website and Interactive UI KIT Design System",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx serve ."
+  },
+  "keywords": ["real-estate", "ui-kit", "luxury", "agent-website", "design-system"],
+  "author": "Antigravity",
+  "license": "MIT"
+}

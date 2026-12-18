@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURELIA LUXE — Ultra-Luxury Real Estate & Agent UI KIT Design System</title>
+  <meta name="description" content="A bespoke digital platform for high-end luxury real estate agents, featuring an interactive property portfolio, mortgage lab, and a complete UI Kit design system.">
+  <meta name="keywords" content="Real Estate UI Kit, Luxury Real Estate, Agent Website, Design System, Architecture, Penthouse, Modern Villa">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="AURELIA LUXE — Real Estate Agent Website & UI KIT">
+  <meta property="og:description" content="Next-generation luxury real estate web experience with built-in UI component library.">
+  <meta property="og:image" content="./assets/images/hero-villa.jpg">
+  <meta property="og:type" content="website">
+
+  <!-- Favicon SVG -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2307090e'/><text x='50%' y='68%' font-size='60' font-weight='bold' fill='%23d4af37' text-anchor='middle'>A</text></svg>">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Ambient Light Orbs -->
+  <div class="ambient-glow ambient-glow-1"></div>
+  <div class="ambient-glow ambient-glow-2"></div>
+
+  <!-- ==========================================================================
+       SITE HEADER & NAVIGATION
+       ========================================================================== -->
+  <header class="site-nav" id="topNav">
+    <div class="container nav-inner">
+      <!-- Brand Logo -->
+      <a href="#" class="nav-brand" aria-label="Aurelia Luxe Home">
+        <div class="brand-crest">A</div>
+        <div class="brand-meta">
+          <span class="brand-title">AURELIA</span>
+          <span class="brand-sub">LUXURY ESTATES & UI KIT</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="#properties" class="active">Estates</a></li>
+          <li><a href="#agent">The Advisor</a></li>
+          <li><a href="#calculator">Mortgage Lab</a></li>
+          <li><a href="#uikit" class="kit-pill">★ UI KIT System</a></li>
+          <li><a href="#neighborhoods">Locations</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+        </ul>
+      </nav>
+
+      <!-- Action Controls -->
+      <div class="nav-actions">
+        <!-- Currency Selector -->
+        <div class="sort-select-box" style="padding: 0.35rem 0.65rem;" title="Select Currency">
+          <select id="currencySelect" aria-label="Currency Selector">
+            <option value="USD">USD ($)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="GBP">GBP (£)</option>
+            <option value="UZS">UZS (so'm)</option>
+          </select>
+        </div>
+
+        <!-- Theme Switcher -->
+        <div class="theme-switch-group" role="group" aria-label="Color Theme Switcher">
+          <button class="theme-btn active" data-set-theme="dark" title="Obsidian Gold Dark Mode">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          </button>
+          <button class="theme-btn" data-set-theme="light" title="Alabaster White Light Mode">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          </button>
+          <button class="theme-btn" data-set-theme="emerald" title="Emerald Prestige Mode">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
+          </button>
+        </div>
+
+        <!-- Schedule Tour CTA -->
+        <button class="btn btn-gold btn-sm" onclick="openTourModal('The Bel-Air Glass Promenade')">
+          Book Private Tour
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       HERO SECTION
+       ========================================================================== -->
+  <section class="hero-section" id="hero">
+    <div class="container hero-content">
+      <div class="hero-pill">
+        <span class="hero-pill-sparkle">✦</span>
+        <span class="hero-pill-text">Ultra-Luxury Real Estate Advisory & UI Kit</span>
+      </div>
+
+      <h1 class="hero-title">
+        Exquisite Living, <br>
+        <span class="text-gold-gradient">Redefined for Connoisseurs.</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Representing the pinnacle of trophy architectural properties across Los Angeles, New York, Miami, and Dubai. Backed by $340M+ in verified transaction volume.
+      </p>
+
+      <!-- Glassmorphic Search Capsule (HUD) -->
+      <div class="search-capsule" role="search">
+        <div class="search-field">
+          <label for="searchLocation">Location</label>
+          <select id="searchLocation">
+            <option value="all">All Prime Destinations</option>
+            <option value="Bel-Air">Bel-Air & Beverly Hills</option>
+            <option value="Miami">Miami Beach Waterfront</option>
+            <option value="Manhattan">Manhattan Penthouses</option>
+            <option value="Dubai">Dubai Palm Jumeirah</option>
+          </select>
+        </div>
+
+        <div class="search-divider"></div>
+
+        <div class="search-field">
+          <label for="searchType">Property Type</label>
+          <select id="searchType">
+            <option value="all">All Categories</option>
+            <option value="villa">Modern Architectural Villa</option>
+            <option value="penthouse">Skyline Penthouse</option>
+            <option value="waterfront">Waterfront Estate</option>
+          </select>
+        </div>
+
+        <div class="search-divider"></div>
+
+        <div class="search-field">
+          <label for="searchPrice">Budget Ceiling</label>
+          <select id="searchPrice">
+            <option value="999999999">No Maximum</option>
+            <option value="20000000">Up to $20,000,000</option>
+            <option value="30000000">Up to $30,000,000</option>
+            <option value="50000000">Up to $50,000,000</option>
+          </select>
+        </div>
+
+        <button class="btn btn-gold" id="heroSearchBtn">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          Search Estates
+        </button>
+      </div>
+
+      <!-- Trust Metrics Bar -->
+      <div class="hero-trust-bar">
+        <div class="trust-item">
+          <span class="trust-num">$340M+</span>
+          <span class="trust-label">Closed Career Volume</span>
+        </div>
+        <div class="trust-item">
+          <span class="trust-num">99.4%</span>
+          <span class="trust-label">List-To-Sale Ratio</span>
+        </div>
+        <div class="trust-item">
+          <span class="trust-num">18 Days</span>
+          <span class="trust-label">Avg. Days On Market</span>
+        </div>
+        <div class="trust-item">
+          <span class="trust-num">Top 0.1%</span>
+          <span class="trust-label">Nationwide Producer</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       UI KIT ANNOUNCEMENT BANNER
+       ========================================================================== -->
+  <aside class="kit-highlight-banner">
+    <div class="container kit-banner-inner">
+      <div class="kit-banner-title">
+        <span class="badge-pro">UI KIT V2.0</span>
+        <span>Looking to build your own real estate platform? Explore our production-grade UI Design System & Component Library.</span>
+      </div>
+      <a href="#uikit" class="btn btn-outline-gold btn-sm">
+        Explore UI Kit & Copy Code →
+      </a>
+    </div>
+  </aside>
+
+  <!-- ==========================================================================
+       FEATURED PROPERTIES PORTFOLIO
+       ========================================================================== -->
+  <section class="section" id="properties">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Curated Portfolio</span>
+        <h2 class="section-title">Iconic Residences & Penthouses</h2>
+        <p class="section-desc">
+          Each residence represents world-class architecture, superior craftsmanship, and prime positioning in the world’s most coveted neighborhoods.
+        </p>
+      </div>
+
+      <!-- Filter Tabs Row -->
+      <div class="filter-tabs-row">
+        <div class="filter-pills" role="tablist">
+          <button class="filter-pill active" data-category="all">All Estates (6)</button>
+          <button class="filter-pill" data-category="villa">Modern Villas</button>
+          <button class="filter-pill" data-category="penthouse">Sky Penthouses</button>
+          <button class="filter-pill" data-category="waterfront">Waterfront Estates</button>
+        </div>
+
+        <div class="sort-select-box">
+          <span>Sort By:</span>
+          <select id="sortSelect" aria-label="Sort Properties">
+            <option value="featured">Editor's Choice</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="beds">Most Bedrooms</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Dynamic Grid of Property Cards -->
+      <div class="properties-grid" id="propertiesGrid">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       THE ADVISOR / AGENT PROFILE
+       ========================================================================== -->
+  <section class="section agent-showcase" id="agent">
+    <div class="container">
+      <div class="agent-grid">
+        <!-- Photo Frame -->
+        <div class="agent-photo-frame">
+          <div class="agent-img-box">
+            <img src="./assets/images/agent-portrait.jpg" alt="Elena Rostova - Principal Broker">
+          </div>
+          <!-- Floating Credential Card (UI Kit component) -->
+          <div class="agent-floating-card">
+            <div class="agent-star-box">★</div>
+            <div class="agent-floating-meta">
+              <h4>Forbes Council Member</h4>
+              <p>Top 25 Global Luxury Broker 2026</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Agent Bio Content -->
+        <div class="agent-info">
+          <span class="section-tag">The Principal Advisor</span>
+          <h2>Elena Rostova</h2>
+          <span class="agent-title-pill">Founder & Luxury Strategic Broker</span>
+          <p class="agent-bio">
+            With over 14 years orchestrating high-stakes acquisitions for Fortune 100 executives, entertainment figures, and international royal families, Elena blends discreet diplomacy with unmatched analytical precision. Her proprietary network unearths off-market architectural treasures before they reach the public sphere.
+          </p>
+
+          <div class="agent-stat-row">
+            <div class="stat-box">
+              <h3>$340M+</h3>
+              <p>Career Volume</p>
+            </div>
+            <div class="stat-box">
+              <h3>420+</h3>
+              <p>UHNW Clients</p>
+            </div>
+            <div class="stat-box">
+              <h3>100%</h3>
+              <p>Discretion & Privacy</p>
+            </div>
+          </div>
+
+          <div class="agent-cta-group">
+            <button class="btn btn-gold" onclick="openTourModal('Private Advisory Consultation')">
+              Schedule Confidential Call
+            </button>
+            <button class="btn btn-glass" onclick="showToast('Market Dossier Q3 downloading...')">
+              Download Q3 Market Report (PDF)
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       INTERACTIVE MORTGAGE & INVESTMENT CALCULATOR
+       ========================================================================== -->
+  <section class="section" id="calculator">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Financial Advisory Tool</span>
+        <h2 class="section-title">Mortgage & Capital Investment Lab</h2>
+        <p class="section-desc">
+          Model customized capital structures, down payments, and amortization estimates in real-time for premier residential assets.
+        </p>
+      </div>
+
+      <div class="calc-wrapper">
+        <!-- Sliders Controls -->
+        <div class="calc-controls">
+          <!-- Home Price -->
+          <div class="calc-slider-group">
+            <div class="slider-header">
+              <label for="calcHomePrice">Estate Value</label>
+              <span class="slider-val-badge" id="valHomePrice">$28,500,000</span>
+            </div>
+            <input type="range" id="calcHomePrice" min="2000000" max="50000000" step="250000" value="28500000">
+          </div>
+
+          <!-- Down Payment -->
+          <div class="calc-slider-group">
+            <div class="slider-header">
+              <label for="calcDownPayment">Down Payment Ratio</label>
+              <span class="slider-val-badge" id="valDownPayment">20% ($5,700,000)</span>
+            </div>
+            <input type="range" id="calcDownPayment" min="10" max="60" step="5" value="20">
+          </div>
+
+          <!-- Interest Rate -->
+          <div class="calc-slider-group">
+            <div class="slider-header">
+              <label for="calcInterest">Interest Rate (APR)</label>
+              <span class="slider-val-badge" id="valInterest">5.85%</span>
+            </div>
+            <input type="range" id="calcInterest" min="3.0" max="9.0" step="0.05" value="5.85">
+          </div>
+
+          <!-- Loan Term -->
+          <div class="calc-slider-group">
+            <div class="slider-header">
+              <label for="calcTerm">Loan Duration</label>
+              <span class="slider-val-badge" id="valTerm">30 Years</span>
+            </div>
+            <input type="range" id="calcTerm" min="15" max="30" step="15" value="30">
+          </div>
+        </div>
+
+        <!-- Calculated Summary Panel -->
+        <div class="calc-results-card">
+          <div class="calc-result-header">
+            <span>Estimated Total Monthly Outlay</span>
+            <div class="calc-monthly-total" id="calcMonthlyTotal">$164,820 / mo</div>
+          </div>
+
+          <!-- Dynamic Proportional Bar -->
+          <div class="calc-bar-track" title="Monthly Payment Composition">
+            <div class="bar-segment bar-principal" id="barPrincipal" style="width: 75%;"></div>
+            <div class="bar-segment bar-tax" id="barTax" style="width: 15%;"></div>
+            <div class="bar-segment bar-insurance" id="barInsurance" style="width: 5%;"></div>
+            <div class="bar-segment bar-hoa" id="barHOA" style="width: 5%;"></div>
+          </div>
+
+          <!-- Legend -->
+          <div class="calc-legend">
+            <div class="legend-row">
+              <span class="legend-dot-label">
+                <span class="legend-dot" style="background: var(--gold-primary);"></span>
+                Principal & Interest
+              </span>
+              <span class="legend-value" id="legPrincipal">$134,200</span>
+            </div>
+            <div class="legend-row">
+              <span class="legend-dot-label">
+                <span class="legend-dot" style="background: var(--emerald-accent);"></span>
+                Property Taxes (Est. 1.15%)
+              </span>
+              <span class="legend-value" id="legTax">$27,312</span>
+            </div>
+            <div class="legend-row">
+              <span class="legend-dot-label">
+                <span class="legend-dot" style="background: var(--blue-accent);"></span>
+                Homeowners Insurance
+              </span>
+              <span class="legend-value" id="legInsurance">$8,312</span>
+            </div>
+            <div class="legend-row">
+              <span class="legend-dot-label">
+                <span class="legend-dot" style="background: var(--rose-accent);"></span>
+                HOA & Concierge Reserve
+              </span>
+              <span class="legend-value" id="legHOA">$2,200</span>
+            </div>
+          </div>
+
+          <button class="btn btn-gold" onclick="openTourModal('Mortgage Pre-Approval Request')" style="width: 100%;">
+            Request Private Financing Dossier
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       ⭐ REAL ESTATE AGENT UI KIT & DESIGN SYSTEM (SHOWCASE SECTION)
+       ========================================================================== -->
+  <section class="section uikit-section" id="uikit">
+    <div class="container">
+      <div class="section-header">
+        <span class="uikit-badge">Production Ready UI Kit</span>
+        <h2 class="section-title">Real Estate Agent UI Kit 2.0</h2>
+        <p class="section-desc">
+          A luxury design system crafted specifically for high-end real estate web applications. Copy modular tokens, components, and code directly into your stack.
+        </p>
+      </div>
+
+      <!-- UI Kit Sub-navigation -->
+      <div class="uikit-nav-tabs">
+        <button class="uikit-tab-btn active" data-uikit-target="paneTokens">Design Tokens & Palette</button>
+        <button class="uikit-tab-btn" data-uikit-target="paneComponents">Component Library</button>
+        <button class="uikit-tab-btn" data-uikit-target="paneDocs">Usage & Vercel Deploy Guide</button>
+      </div>
+
+      <!-- PANE 1: DESIGN TOKENS -->
+      <div class="uikit-tab-pane active" id="paneTokens">
+        <h3 class="serif-heading" style="margin-bottom: 1.5rem; text-align: center;">Curated Luxury Color Palette (Click to Copy HEX)</h3>
+        <div class="token-grid">
+          <!-- Swatch 1 -->
+          <div class="color-swatch-card" data-hex="#07090e">
+            <div class="swatch-preview" style="background: #07090e; border-bottom: 1px solid rgba(255,255,255,0.1);"></div>
+            <div class="swatch-details">
+              <div class="swatch-name">Obsidian Deep</div>
+              <div class="swatch-hex"><span>#07090E</span> <span class="swatch-copy-hint">Copy</span></div>
+            </div>
+          </div>
+
+          <!-- Swatch 2 -->
+          <div class="color-swatch-card" data-hex="#131a2a">
+            <div class="swatch-preview" style="background: #131a2a;"></div>
+            <div class="swatch-details">
+              <div class="swatch-name">Midnight Slate</div>
+              <div class="swatch-hex"><span>#131A2A</span> <span class="swatch-copy-hint">Copy</span></div>
+            </div>
+          </div>
+
+          <!-- Swatch 3 -->
+          <div class="color-swatch-card" data-hex="#d4af37">
+            <div class="swatch-preview" style="background: linear-gradient(135deg, #d4af37, #f7e7a8);"></div>
+            <div class="swatch-details">
+              <div class="swatch-name">Champagne Gold</div>
+              <div class="swatch-hex"><span>#D4AF37</span> <span class="swatch-copy-hint">Copy</span></div>
+            </div>
+          </div>
+
+          <!-- Swatch 4 -->
+          <div class="color-swatch-card" data-hex="#10b981">
+            <div class="swatch-preview" style="background: #10b981;"></div>
+            <div class="swatch-details">
+              <div class="swatch-name">Emerald Royale</div>
+              <div class="swatch-hex"><span>#10B981</span> <span class="swatch-copy-hint">Copy</span></div>
+            </div>
+          </div>
+
+          <!-- Swatch 5 -->
+          <div class="color-swatch-card" data-hex="#f8fafc">
+            <div class="swatch-preview" style="background: #f8fafc;"></div>
+            <div class="swatch-details">
+              <div class="swatch-name" style="color: #07090e;">Alabaster Silk</div>
+              <div class="swatch-hex"><span>#F8FAFC</span> <span class="swatch-copy-hint">Copy</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Typography Specimen -->
+        <div class="type-specimen-box" style="margin-top: 3.5rem;">
+          <h3 class="serif-heading" style="margin-bottom: 0.5rem;">Typography Scale System</h3>
+          <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.9rem;">
+            Headings set in elegant editorial serif (<strong>Playfair Display</strong>); UI labels and body set in geometric sans (<strong>Outfit</strong>).
+          </p>
+
+          <div class="type-row">
+            <div class="type-meta">Display Hero (Playfair 4.8rem)</div>
+            <div class="type-demo" style="font-family: var(--font-serif); font-size: 2.2rem; font-weight: 700;">
+              Architectural Mastery in Bel-Air
+            </div>
+          </div>
+          <div class="type-row">
+            <div class="type-meta">Heading 2 (Playfair 2.4rem)</div>
+            <div class="type-demo" style="font-family: var(--font-serif); font-size: 1.8rem;">
+              The Penthouse Collection 2026
+            </div>
+          </div>
+          <div class="type-row">
+            <div class="type-meta">UI Body & Specs (Outfit 1rem)</div>
+            <div class="type-demo" style="font-family: var(--font-sans); color: var(--text-secondary);">
+              Curated for ultra-high-net-worth investors seeking unmatched privacy, security, and world-class craftsmanship.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANE 2: COMPONENT LIBRARY -->
+      <div class="uikit-tab-pane" id="paneComponents">
+        <!-- Component 1: Property Card -->
+        <div class="component-demo-wrapper">
+          <div class="demo-header">
+            <div class="demo-title">
+              <h3>01. Luxury Property Card Component</h3>
+              <p>Responsive estate card with badge status, dynamic currency, specs strip, and dual actions.</p>
+            </div>
+            <div class="demo-actions">
+              <button class="btn btn-outline-gold btn-sm copy-snippet-btn" data-snippet-key="propertyCard">Copy HTML</button>
+              <button class="btn btn-glass btn-sm toggle-code-btn" data-target-code="codeBoxCard">View Code</button>
+            </div>
+          </div>
+          <div class="demo-canvas">
+            <div style="max-width: 400px; width: 100%;">
+              <!-- Live preview component -->
+              <div class="property-card">
+                <div class="card-media">
+                  <img src="./assets/images/hero-villa.jpg" alt="Sample Property">
+                  <div class="media-badges">
+                    <span class="badge-status badge-exclusive">Exclusive</span>
+                  </div>
+                  <button class="btn-icon-round media-fav-btn active" aria-label="Favorite">
+                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                  </button>
+                  <div class="media-virtual-badge">✦ 3D Virtual Tour</div>
+                </div>
+                <div class="card-body">
+                  <div class="card-price-row">
+                    <div class="card-price">$28,500,000</div>
+                    <div class="card-price-sqft">$2,298 / sqft</div>
+                  </div>
+                  <h3 class="card-title">The Bel-Air Glass Promenade</h3>
+                  <div class="card-location">Bel-Air, Los Angeles, CA</div>
+                  <div class="card-specs">
+                    <div class="spec-item"><span class="spec-label">Beds</span><span class="spec-val">6</span></div>
+                    <div class="spec-item"><span class="spec-label">Baths</span><span class="spec-val">9</span></div>
+                    <div class="spec-item"><span class="spec-label">Area</span><span class="spec-val">12,400 sqft</span></div>
+                  </div>
+                  <div class="card-footer">
+                    <button class="btn btn-outline-gold btn-sm">Schedule Tour</button>
+                    <button class="btn btn-glass btn-sm">Virtual 3D</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="demo-code-box" id="codeBoxCard">
+            <pre><code>&lt;!-- Real Estate UI Kit: Luxury Property Card --&gt;
+&lt;div class="property-card"&gt;
+  &lt;div class="card-media"&gt;
+    &lt;img src="property.jpg" alt="Estate"&gt;
+    &lt;div class="media-badges"&gt;
+      &lt;span class="badge-status badge-exclusive"&gt;Exclusive&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="card-body"&gt;
+    &lt;div class="card-price"&gt;$28,500,000&lt;/div&gt;
+    &lt;h3 class="card-title"&gt;The Bel-Air Glass Promenade&lt;/h3&gt;
+    &lt;div class="card-specs"&gt;...&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+
+        <!-- Component 2: Lead Capture Widget -->
+        <div class="component-demo-wrapper">
+          <div class="demo-header">
+            <div class="demo-title">
+              <h3>02. Private Client Lead Capture Widget</h3>
+              <p>Frosted glassmorphic form for qualified high-net-worth buyer intake.</p>
+            </div>
+            <div class="demo-actions">
+              <button class="btn btn-outline-gold btn-sm copy-snippet-btn" data-snippet-key="leadForm">Copy HTML</button>
+              <button class="btn btn-glass btn-sm toggle-code-btn" data-target-code="codeBoxLead">View Code</button>
+            </div>
+          </div>
+          <div class="demo-canvas">
+            <form class="lead-form-widget" onsubmit="event.preventDefault(); showToast('Private dossier requested!');">
+              <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" class="form-input" placeholder="e.g. Alexander Vance" required>
+              </div>
+              <div class="form-group">
+                <label>Direct Contact (Email or Phone)</label>
+                <input type="email" class="form-input" placeholder="alexander@vancefamilyoffice.com" required>
+              </div>
+              <div class="form-group">
+                <label>Target Asset Category</label>
+                <select class="form-input">
+                  <option>Bel-Air & Beverly Hills Mansions ($20M+)</option>
+                  <option>Manhattan Penthouse Duplex ($15M+)</option>
+                  <option>Miami Waterfront Yacht Villa ($30M+)</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-gold" style="width: 100%;">Request Confidential Dossier</button>
+            </form>
+          </div>
+          <div class="demo-code-box" id="codeBoxLead">
+            <pre><code>&lt;form class="lead-form-widget"&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label&gt;Full Name&lt;/label&gt;
+    &lt;input type="text" class="form-input" placeholder="Your Name" required&gt;
+  &lt;/div&gt;
+  &lt;button type="submit" class="btn btn-gold"&gt;Request Confidential Dossier&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+          </div>
+        </div>
+
+        <!-- Component 3: Badges & Tags Collection -->
+        <div class="component-demo-wrapper">
+          <div class="demo-header">
+            <div class="demo-title">
+              <h3>03. Luxury Status Badges & Pill Sets</h3>
+              <p>Micro-component tags for estate availability, certifications, and awards.</p>
+            </div>
+            <div class="demo-actions">
+              <button class="btn btn-outline-gold btn-sm" onclick="showToast('Badges CSS ready!')">Copy Badges CSS</button>
+            </div>
+          </div>
+          <div class="demo-canvas">
+            <div class="badges-collection">
+              <span class="badge-status badge-exclusive">Exclusive Listing</span>
+              <span class="badge-status badge-featured">Featured Trophy</span>
+              <span class="badge-status badge-new">New Release</span>
+              <span class="kit-pill">★ Forbes Top Producer</span>
+              <span class="kit-pill" style="border-color: var(--emerald-accent); color: var(--emerald-accent);">
+                ✦ 100% LEED Platinum
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANE 3: USAGE & VERCEL GUIDE -->
+      <div class="uikit-tab-pane" id="paneDocs">
+        <div class="type-specimen-box">
+          <h3 class="serif-heading" style="color: var(--gold-primary);">Deployment & Vercel Quickstart Guide</h3>
+          <p style="color: var(--text-secondary); line-height: 1.8;">
+            This project is architected with modern standards to run 100% serverless on <strong>Vercel</strong> with maximum performance, perfect caching, and zero latency.
+          </p>
+
+          <div style="background: #04060a; padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); margin: 1.5rem 0;">
+            <p style="color: var(--gold-primary); font-family: var(--font-mono); font-size: 0.9rem; margin-bottom: 0.75rem;">
+              # Deploying to Vercel via CLI:
+            </p>
+            <pre style="font-family: var(--font-mono); color: #38bdf8; font-size: 0.85rem;">
+1. npx vercel
+2. Follow prompts to link project
+3. npx vercel --prod  (Instantly live on your bespoke .vercel.app domain!)
+            </pre>
+          </div>
+
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <button class="btn btn-gold" onclick="showToast('Vercel configuration validated!')">
+              Validate vercel.json
+            </button>
+            <a href="https://vercel.com" target="_blank" rel="noopener" class="btn btn-glass">
+              Open Vercel Dashboard ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       ICONIC NEIGHBORHOODS
+       ========================================================================== -->
+  <section class="section" id="neighborhoods">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Prime Destinations</span>
+        <h2 class="section-title">World's Most Coveted Enclaves</h2>
+        <p class="section-desc">
+          Strategic access to gated enclaves, private peninsulas, and iconic metropolitan skylines.
+        </p>
+      </div>
+
+      <div class="neighborhood-grid">
+        <!-- Loc 1 -->
+        <div class="neighborhood-card" onclick="showToast('Browsing Bel-Air & Beverly Hills listings...')">
+          <img src="./assets/images/hero-villa.jpg" alt="Beverly Hills">
+          <div class="neighborhood-overlay">
+            <h3 class="neighborhood-title">Beverly Hills</h3>
+            <div class="neighborhood-stats">
+              <span>Avg: $24.5M</span>
+              <span>12 Listings</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Loc 2 -->
+        <div class="neighborhood-card" onclick="showToast('Browsing Star Island Miami listings...')">
+          <img src="./assets/images/coastal-villa.jpg" alt="Miami Beach">
+          <div class="neighborhood-overlay">
+            <h3 class="neighborhood-title">Miami Star Island</h3>
+            <div class="neighborhood-stats">
+              <span>Avg: $32.0M</span>
+              <span>8 Listings</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Loc 3 -->
+        <div class="neighborhood-card" onclick="showToast('Browsing Manhattan Penthouses...')">
+          <img src="./assets/images/interior-penthouse.jpg" alt="Manhattan">
+          <div class="neighborhood-overlay">
+            <h3 class="neighborhood-title">Manhattan Sky</h3>
+            <div class="neighborhood-stats">
+              <span>Avg: $18.5M</span>
+              <span>15 Listings</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Loc 4 -->
+        <div class="neighborhood-card" onclick="showToast('Browsing Pacific Palisades listings...')">
+          <img src="./assets/images/modern-estate.jpg" alt="Pacific Palisades">
+          <div class="neighborhood-overlay">
+            <h3 class="neighborhood-title">Pacific Palisades</h3>
+            <div class="neighborhood-stats">
+              <span>Avg: $15.2M</span>
+              <span>9 Listings</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       PRESS & CLIENT REVIEWS
+       ========================================================================== -->
+  <section class="section" id="testimonials">
+    <div class="container">
+      <!-- Press Ribbon -->
+      <div class="press-strip">
+        <span class="press-logo">ARCHITECTURAL DIGEST</span>
+        <span class="press-logo">FORBES GLOBAL</span>
+        <span class="press-logo">THE WALL STREET JOURNAL</span>
+        <span class="press-logo">ROBB REPORT</span>
+        <span class="press-logo">BLOOMBERG PURSUITS</span>
+      </div>
+
+      <div class="section-header">
+        <span class="section-tag">Client Acclaim</span>
+        <h2 class="section-title">Confidentiality & Unmatched Results</h2>
+      </div>
+
+      <div class="testimonials-grid">
+        <!-- Review 1 -->
+        <div class="testimonial-card">
+          <div>
+            <div class="quote-icon">“</div>
+            <p class="testimonial-text">
+              Elena negotiated the off-market acquisition of our Bel-Air sanctuary with sublime finesse. In a market full of noise, her discreet execution and architectural intellect stand alone.
+            </p>
+          </div>
+          <div class="client-info">
+            <div class="client-avatar">SR</div>
+            <div>
+              <div class="client-name">Sebastian & Rachel Croft</div>
+              <div class="client-prop">Acquired Bel-Air Promenade ($28.5M)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="testimonial-card">
+          <div>
+            <div class="quote-icon">“</div>
+            <p class="testimonial-text">
+              The digital experience and presentation Elena provided for our Tribeca Penthouse surpassed anything we saw in New York or London. She secured a record-setting closing within 14 days.
+            </p>
+          </div>
+          <div class="client-info">
+            <div class="client-avatar">MT</div>
+            <div>
+              <div class="client-name">Marcus Thorne</div>
+              <div class="client-prop">Sold Skyline Crown ($19.75M)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="testimonial-card">
+          <div>
+            <div class="quote-icon">“</div>
+            <p class="testimonial-text">
+              From the 3D private tour to the customized debt modeling, Elena’s team operates like a private family office rather than a traditional brokerage. Flawless five-star service.
+            </p>
+          </div>
+          <div class="client-info">
+            <div class="client-avatar">KA</div>
+            <div>
+              <div class="client-name">Karim Al-Mansoor</div>
+              <div class="client-prop">Acquired Palm Waterfront ($42.0M)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="nav-brand">
+            <div class="brand-crest">A</div>
+            <div class="brand-meta">
+              <span class="brand-title">AURELIA</span>
+              <span class="brand-sub">LUXURY ESTATES & UI KIT</span>
+            </div>
+          </div>
+          <p>
+            An ultra-luxury residential advisory and design system for modern real estate professionals. Designed with precision, elegance, and serverless performance.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Estates Portfolio</h4>
+          <ul>
+            <li><a href="#properties">Modern Villas</a></li>
+            <li><a href="#properties">Sky Penthouses</a></li>
+            <li><a href="#properties">Waterfront Sanctuaries</a></li>
+            <li><a href="#properties">Off-Market Private Sales</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>UI Kit System</h4>
+          <ul>
+            <li><a href="#uikit">Color & Design Tokens</a></li>
+            <li><a href="#uikit">Component Library</a></li>
+            <li><a href="#uikit">Typography System</a></li>
+            <li><a href="#calculator">Mortgage Calculator API</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Market Intelligence</h4>
+          <p style="font-size: 0.85rem; margin-bottom: 1rem;">
+            Receive our quarterly confidential dossier on global trophy properties.
+          </p>
+          <form id="newsletterForm" style="display: flex; gap: 0.5rem;">
+            <input type="email" placeholder="Your private email" required class="form-input" style="padding: 0.5rem 0.8rem; font-size: 0.85rem;">
+            <button type="submit" class="btn btn-gold btn-sm">Join</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          © 2026 AURELIA LUXE Real Estate & UI Kit. All rights reserved. Equal Housing Opportunity.
+        </div>
+        <div>
+          DRE License #01948271 | MLS ID #920193 | Vercel Serverless Ready
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       MODAL 1: SCHEDULE PRIVATE VIEWING
+       ========================================================================== -->
+  <div class="modal-backdrop" id="tourModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--gold-primary); font-weight: 700;">Private Showing</span>
+          <h3 id="tourModalPropTitle">The Bel-Air Glass Promenade</h3>
+        </div>
+        <button class="modal-close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="tourBookingForm">
+          <div class="form-group">
+            <label>Select Tour Modality</label>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+              <button type="button" class="time-slot-btn active">In-Person Chauffeur Showing</button>
+              <button type="button" class="time-slot-btn">4K Live Virtual Walkthrough</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Preferred Time Slot</label>
+            <div class="tour-date-grid">
+              <button type="button" class="time-slot-btn active">10:00 AM</button>
+              <button type="button" class="time-slot-btn">01:30 PM</button>
+              <button type="button" class="time-slot-btn">05:00 PM (Sunset)</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" class="form-input" placeholder="Your Full Name" required>
+          </div>
+
+          <div class="form-group">
+            <label>Phone / WhatsApp / Telegram</label>
+            <input type="tel" class="form-input" placeholder="+1 (555) 019-2831" required>
+          </div>
+
+          <div class="form-group">
+            <label>Specific Concierge Notes (Optional)</label>
+            <input type="text" class="form-input" placeholder="Helipad arrival, NDA requirements, etc.">
+          </div>
+
+          <button type="submit" class="btn btn-gold" style="width: 100%; margin-top: 0.5rem;">
+            Confirm Private Showing Request
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL 2: 3D VIRTUAL GALLERY & FLOORPLAN
+       ========================================================================== -->
+  <div class="modal-backdrop" id="galleryModal" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width: 800px;">
+      <div class="modal-header">
+        <div>
+          <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--gold-primary); font-weight: 700;">Virtual Experience</span>
+          <h3 id="galleryModalTitle">Estate Gallery</h3>
+          <span id="galleryModalLoc" style="font-size: 0.85rem; color: var(--text-secondary);"></span>
+        </div>
+        <button class="modal-close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="position: relative; border-radius: var(--radius-lg); overflow: hidden; height: 380px; margin-bottom: 1.5rem; border: 1px solid var(--border-gold);">
+          <img id="galleryModalImg" src="./assets/images/hero-villa.jpg" alt="Estate Interior" style="width: 100%; height: 100%; object-fit: cover;">
+          <div style="position: absolute; bottom: 1rem; right: 1rem; background: rgba(0,0,0,0.7); backdrop-filter: blur(8px); padding: 0.4rem 1rem; border-radius: var(--radius-full); font-size: 0.85rem; color: var(--gold-primary); font-weight: 700;">
+            <span id="galleryModalPrice"></span>
+          </div>
+        </div>
+        <p id="galleryModalDesc" style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.5rem;"></p>
+        <div style="display: flex; justify-content: flex-end; gap: 1rem;">
+          <button class="btn btn-glass btn-sm modal-close-btn">Close</button>
+          <button class="btn btn-gold btn-sm" onclick="closeAllModals(); openTourModal(document.getElementById('galleryModalTitle').textContent);">
+            Schedule In-Person Showing
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>
