@@ -1768,3 +1768,19 @@ input[type="range"]::-webkit-slider-thumb:hover {
     grid-template-columns: 1fr;
   }
 }
+
+.fa-solid,.fa-brands{line-height:1}
+
+.fa-solid,.fa-brands{line-height:1}
+
+@media (max-width: 600px) {
+  .brand-sub { display: none; }
+  .nav-actions { gap: 0.4rem; }
+  .nav-actions .btn-sm { padding: 0.5rem 0.75rem; font-size: 0.75rem; white-space: nowrap; }
+  .theme-btn { width: 28px; height: 28px; }
+  .type-demo { overflow-wrap: anywhere; }
+  .type-demo * { overflow-wrap: anywhere; }
+}
+@media (max-width: 600px) {
+  .theme-switcher, [aria-label="Rang"] { display: none; }
+}

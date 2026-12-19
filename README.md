@@ -1,64 +1,37 @@
-# AURELIA LUXE — Ultra-Luxury Real Estate Agent Website & UI KIT 2.0
+# Koʻshk koʻchmas mulk agentligi
 
-> An exquisite digital advisory platform and modern component design system built for premier luxury real estate brokerages and agents.
+Toshkent va Toshkent viloyatidagi koʻchmas mulk agentligi sayti va uning UI komponentlari.
 
-![Aurelia Luxe Preview](./assets/images/hero-villa.jpg)
+Sayt: https://aurelia-real-estate-ui-kit.vercel.app
 
----
+## Nimalar bor
 
-## ✨ Features
+- Hudud, tur va byudjet boʻyicha uy-joy qidirish
+- Uy-joylar roʻyxati: saralash, saqlash, koʻrishga yozilish
+- Narxlar soʻm yoki dollarda
+- Ipoteka kalkulyatori
+- UI komponentlar: ranglar, shriftlar, karta, forma, belgilar — kodni nusxalash mumkin
 
-- **🏆 Real Estate Agent Platform:**
-  - Hero section with live search HUD (Location, Estate Category, Price Cap).
-  - Dynamic curated properties portfolio with live filtering (Villas, Penthouses, Waterfront).
-  - Interactive property cards with dynamic multi-currency display (USD, EUR, GBP, UZS so'm).
-  - Principal broker advisory showcase with track record metrics ($340M+ volume).
-  - Interactive Mortgage & Capital Investment Lab with real-time financial breakdown.
-  - 3D Virtual Gallery & Floorplan previews.
-  - Interactive "Schedule Private Showing" modal with chauffeur vs. virtual options.
-  - Theme Switcher: **Obsidian Gold (Dark)**, **Alabaster White (Light)**, and **Emerald Prestige**.
+## Ishga tushirish
 
-- **🎨 Complete Real Estate Agent UI KIT 2.0:**
-  - **Design Tokens**: Luxury color palette with 1-click HEX copy and toast notifications.
-  - **Typography Scale**: Playfair Display (Serif) + Outfit (Sans) + JetBrains Mono.
-  - **Ready-to-Use Components**:
-    1. Standard Luxury Property Card
-    2. Floating Search Capsule (HUD)
-    3. Private Client Lead Capture Widget
-    4. Luxury Status Badges & Pill Sets
-  - Built-in **Copy HTML / CSS Code** buttons with instant clipboard export.
+Oddiy HTML, CSS va JavaScript — yigʻish (build) shart emas. `index.html` faylini brauzerda oching yoki istalgan statik serverda ishga tushiring:
 
----
-
-## 🚀 How to Run Locally
-
-```bash
-# Option 1: Using npx serve (Zero install required)
+```
 npx serve .
-
-# Option 2: Using Node / VS Code Live Server
-# Just open index.html in any modern browser!
 ```
 
----
+Ikonkalar: Font Awesome 6.5.2.
 
-## 🌐 Deploying to Vercel
+## Suratlar
 
-This project includes a pre-configured `vercel.json` optimized for zero-latency static delivery and high-security HTTP headers.
+Wikimedia Commonsʼdan, erkin litsenziyada:
 
-### Deploy via Vercel CLI:
-```bash
-# 1. Login to Vercel (if not already logged in)
-npx vercel login
+- [Kurt Kaiser](https://commons.wikimedia.org/wiki/File:DC_modern_apartment_at_dusk.jpg) — CC0
+- [John Haynes](https://commons.wikimedia.org/wiki/File:Large_country_house_and_garden._-_geograph.org.uk_-_1866627.jpg) — CC BY-SA 2.0
+- [Rachel Kaminsky](https://commons.wikimedia.org/wiki/File:Hester_Diamond_Living_Room_by_Rachel_Kaminsky.9.2020_01.jpg) — CC BY-SA 4.0
+- [David Anstiss](https://commons.wikimedia.org/wiki/File:Modern_apartment_block%2C_Upton_Park_-_geograph.org.uk_-_3264001.jpg) — CC BY-SA 2.0
+- [Corey Taratuta](https://commons.wikimedia.org/wiki/File:New_Orleans_French_Quarter_Apartment_Living_Room.jpg) — CC BY 2.0
 
-# 2. Deploy to preview
-npx vercel
+## Eslatma
 
-# 3. Deploy to production
-npx vercel --prod
-```
-
-### Deploy via GitHub:
-1. Push this repository to GitHub.
-2. Go to [vercel.com/new](https://vercel.com/new).
-3. Import the repository and click **Deploy**. Vercel will automatically detect the static project and deploy it instantly!
+Bu UI namunasi. Tashkilot nomi, odamlar, manzil, narxlar va fikrlar oʻylab topilgan, haqiqiy biznesga aloqasi yoʻq.
